@@ -17,6 +17,10 @@ updates:
     # a bad release is usually found within days
     cooldown:
       default-days: 7
+    ignore:
+      # follows the oldest Node.js in package.json's engines, so newer APIs are caught by the type check
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       npm:
         patterns: ["*"]
