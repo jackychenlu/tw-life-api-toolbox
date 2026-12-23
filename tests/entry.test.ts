@@ -50,6 +50,15 @@ describe("command line", () => {
     expect(got).toMatchObject({ code, out: "" });
     expect(got.err).toContain(text);
   });
+  test("cache", async () => {
+    const f = fake(answer);
+    await run("fuel", f.ctx);
+    expect((await run("cache", f.ctx)).out).toMatch(/^\/.*\n2 個檔案、0\.0 MB$/);
+    expect((await run("cache prune", f.ctx)).out).toContain("已刪除 0 個檔案");
+    f.setTime("2100-01-01T00:00:00Z");
+    expect((await run("cache prune --days 0", f.ctx)).out).toMatch(/^已刪除 2 個檔案.*剩下 0 個檔案/);
+    expect((await run("cache prune --days x", f.ctx)).code).toBe(2);
+  });
   test("--version", async () => {
     expect(await run("--version")).toMatchObject({ code: 0, out: expect.stringMatching(/^\d+\.\d+\.\d+$/) });
   });

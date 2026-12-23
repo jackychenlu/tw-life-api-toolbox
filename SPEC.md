@@ -15,7 +15,9 @@
 - **MCP SDK**：用 `@modelcontextprotocol/server` v2。官方已把 v1 的 `@modelcontextprotocol/sdk` 拆開，v2 不再帶 HTTP server 的一串相依。
 - **相依**：另外用 `fflate` 解實價登錄的 zip，Node 沒有內建。
 - **油價**：`effectiveUntil` 是依「每週一調整」推算，notes 有寫明。
-- **統一發票**：官方 RSS 只有最近六期；查過的期別會永久留在快取。
+- **統一發票**：官方 RSS 只有最近六期；查過的期別會永久留在快取，清理快取時也不刪。
+- **大小上限**：每個回應 20 MB，實價登錄的批次檔 100 MB、解壓後 200 MB；超過就停止並回 `SOURCE_UNAVAILABLE`。
+- **快取清理**：`tw-life cache` 顯示位置與大小，`tw-life cache prune` 刪除舊檔。只刪檔名符合本工具格式的檔案。
 - **匯率**：一次取得 2008 年以來的全部日資料，查較早的日期不必重新下載。
 - **票價**：高鐵只回單程全票（標準座、商務座、自由座），其他優惠票各有條件；臺鐵照 TDX 的票種名稱原樣回傳。
 - **實價登錄**：
@@ -49,7 +51,6 @@ tw-life-api-toolbox/
 ├── README.md
 ├── SPEC.md
 ├── DATA_SOURCES.md
-├── ISSUE.md                  # 首個 issue 全文（建 repo 後貼上即可刪或保留）
 ├── LICENSE                   # MIT
 ├── .gitignore
 ├── .env.example              # 只有變數名與申請連結註解，無真值

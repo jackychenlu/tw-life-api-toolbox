@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Context } from "./context.js";
 
@@ -7,6 +7,17 @@ export interface Stored {
   body: Uint8Array;
   storedAt: Date;
 }
+
+export interface CacheSize {
+  files: number;
+  bytes: number;
+}
+
+// what `path` and `put` below name their files; anything else in the folder is not ours
+const OWN_FILE = /^[\w.-]+-[0-9a-f]{12}(\.[0-9a-f-]{36}\.part)?$/;
+
+// the source only has the last six periods, so older ones could not be fetched again
+const IRREPLACEABLE = /^invoice-\d/;
 
 /** Files in one folder. A missing, broken or unwritable file only means the answer is fetched again. */
 export class FileCache {
@@ -41,7 +52,37 @@ export class FileCache {
       await rm(part, { force: true }).catch(() => {});
     }
   }
+
+  private async own(): Promise<{ name: string; path: string; bytes: number; writtenAt: Date }[]> {
+    const names = await readdir(this.dir).catch(() => []);
+    const found = await Promise.all(
+      names
+        .filter((name) => OWN_FILE.test(name))
+        .map(async (name) => {
+          const path = join(this.dir, name);
+          const about = await stat(path).catch(() => null);
+          return about?.isFile() ? [{ name, path, bytes: about.size, writtenAt: about.mtime }] : [];
+        }),
+    );
+    return found.flat();
+  }
+
+  async size(): Promise<CacheSize> {
+    return total(await this.own());
+  }
+
+  /** Deletes the files written before `before`, except past invoice periods, and returns what is gone. */
+  async prune(before: Date): Promise<CacheSize> {
+    const old = (await this.own()).filter((f) => f.writtenAt < before && !IRREPLACEABLE.test(f.name));
+    await Promise.all(old.map((f) => rm(f.path, { force: true })));
+    return total(old);
+  }
 }
+
+const total = (files: { bytes: number }[]): CacheSize => ({
+  files: files.length,
+  bytes: files.reduce((sum, f) => sum + f.bytes, 0),
+});
 
 export interface Fetched<T> {
   value: T;

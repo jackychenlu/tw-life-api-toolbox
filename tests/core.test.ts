@@ -1,11 +1,12 @@
-import { readdirSync, writeFileSync } from "node:fs";
+import { readdirSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { cached, FileCache, within } from "../src/core/cache.js";
 import { cacheDir } from "../src/core/config.js";
 import { parseCsv } from "../src/core/csv.js";
 import { addDays, addMonths, checkDate, fromRoc, taipeiDate, taipeiTime } from "../src/core/dates.js";
-import { requestText } from "../src/core/http.js";
+import { TwLifeError } from "../src/core/errors.js";
+import { request, requestText } from "../src/core/http.js";
 import { COUNTIES, county } from "../src/core/places.js";
 import { redact } from "../src/core/redact.js";
 import { describe as explain } from "../src/core/report.js";
@@ -107,6 +108,36 @@ describe("requests", () => {
   });
 });
 
+describe("size limit", () => {
+  const get = (ctx: Parameters<typeof request>[0], maxBytes: number) =>
+    request(ctx, { source: "來源", url: "https://example.test/", maxBytes });
+
+  test("up to the limit", async () => {
+    expect(await get(fake(() => "1234").ctx, 4)).toEqual(new TextEncoder().encode("1234"));
+    expect(await get(fake(() => "").ctx, 4)).toHaveLength(0);
+  });
+  test("an endless answer is cut off, and not asked for again", async () => {
+    let sent = 0;
+    let closed = false;
+    const endless = new ReadableStream({
+      pull(controller) {
+        sent += 1000;
+        controller.enqueue(new Uint8Array(1000));
+      },
+      cancel() {
+        closed = true;
+      },
+    });
+    const f = fake(() => new Response(endless));
+    const error = await get(f.ctx, 5000).catch((e) => e);
+    expect(error).toBeInstanceOf(TwLifeError);
+    expect(error).toMatchObject({ code: "SOURCE_UNAVAILABLE" });
+    expect(closed).toBe(true);
+    expect(sent).toBeLessThan(10_000);
+    expect(f.calls).toHaveLength(1);
+  });
+});
+
 describe("cache", () => {
   const load = (n: number) => async () => ({ n });
 
@@ -140,6 +171,28 @@ describe("cache", () => {
   test("a folder that cannot be written does not stop the answer", async () => {
     const f = fake(() => undefined, { cache: new FileCache("/dev/null/nowhere") });
     expect(await cached(f.ctx, "k", within(1), load(1))).toMatchObject({ value: { n: 1 } });
+  });
+  test("size and pruning", async () => {
+    const f = fake(() => undefined);
+    const { cache } = f.ctx;
+    expect(await new FileCache(join(f.dir, "none")).size()).toEqual({ files: 0, bytes: 0 });
+    for (const key of ["land-zip-Download?x=1", "fuel", "invoice-2020-01", "invoice-feed"]) {
+      await cache.put(key, "12345", new Date("2026-01-01T00:00:00Z"));
+    }
+    const old = new Date("2026-01-01T00:00:00Z");
+    for (const name of readdirSync(f.dir)) {
+      if (!name.startsWith("fuel")) utimesSync(join(f.dir, name), old, old);
+    }
+    writeFileSync(join(f.dir, "mine.txt"), "not from this program");
+    utimesSync(join(f.dir, "mine.txt"), old, old);
+
+    expect(await cache.size()).toEqual({ files: 4, bytes: 4 * 30 });
+    expect(await cache.prune(new Date("2026-02-01T00:00:00Z"))).toEqual({ files: 2, bytes: 60 });
+    expect(
+      readdirSync(f.dir)
+        .map((n) => n.replace(/-[0-9a-f]{12}$/, ""))
+        .sort(),
+    ).toEqual(["fuel", "invoice-2020-01", "mine.txt"]);
   });
   test("where it is", () => {
     expect(cacheDir({ TW_LIFE_CACHE_DIR: "/x" })).toBe("/x");

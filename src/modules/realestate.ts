@@ -3,8 +3,8 @@ import { cached, type Fresh, forever, within } from "../core/cache.js";
 import type { Context } from "../core/context.js";
 import { parseCsv } from "../core/csv.js";
 import { addMonths, fromRoc, taipeiDate } from "../core/dates.js";
-import { changed, invalid, notFound } from "../core/errors.js";
-import { request, requestText } from "../core/http.js";
+import { changed, invalid, notFound, TwLifeError } from "../core/errors.js";
+import { request, requestText, tooLarge } from "../core/http.js";
 import { COUNTIES, county, normalizePlace } from "../core/places.js";
 import { openData, type ToolResult } from "../core/result.js";
 
@@ -17,6 +17,9 @@ const SOURCE = openData(
 );
 const PING = 3.30579; // square metres in one 坪
 const MAX_MONTHS = 12;
+// a season is about 17 MB
+const MAX_ZIP_BYTES = 100_000_000;
+const MAX_UNZIPPED_BYTES = 200_000_000;
 
 export type DealType = "sale" | "presale" | "rent";
 const FILES: Record<DealType, string> = { sale: "a", presale: "b", rent: "c" };
@@ -196,14 +199,29 @@ async function dealsOf(ctx: Context, batch: Batch, letter: string, type: DealTyp
     let zip = kept && fresh(kept.storedAt, ctx.now()) ? kept.body : null;
     if (!zip) {
       ctx.progress(`下載實價登錄 ${batch.label}…`);
-      zip = await request(ctx, { source: NAME, url: `${BASE}/${batch.path}`, timeoutMs: 60_000 });
+      zip = await request(ctx, {
+        source: NAME,
+        url: `${BASE}/${batch.path}`,
+        timeoutMs: 60_000,
+        maxBytes: MAX_ZIP_BYTES,
+      });
       await ctx.cache.put(zipKey, zip, ctx.now());
     }
     const wanted = `${letter}_lvr_land_${FILES[type]}.csv`;
     let files: Record<string, Uint8Array>;
     try {
-      files = unzipSync(zip, { filter: (f) => ["build_time.xml", wanted].includes(f.name.toLowerCase()) });
-    } catch {
+      let size = 0;
+      files = unzipSync(zip, {
+        filter: (f) => {
+          if (!["build_time.xml", wanted].includes(f.name.toLowerCase())) return false;
+          // the output never grows past the declared size, so checking that is enough
+          size += f.originalSize;
+          if (size > MAX_UNZIPPED_BYTES) throw tooLarge(NAME, MAX_UNZIPPED_BYTES);
+          return true;
+        },
+      });
+    } catch (error) {
+      if (error instanceof TwLifeError) throw error;
       throw changed(NAME, "壓縮檔打不開");
     }
     const byName = Object.fromEntries(

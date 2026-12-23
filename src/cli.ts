@@ -3,6 +3,7 @@ import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Command, InvalidArgumentError } from "commander";
 import type { z } from "zod";
+import type { CacheSize } from "./core/cache.js";
 import { type Context, createContext } from "./core/context.js";
 import { invalid } from "./core/errors.js";
 import { VERSION } from "./core/http.js";
@@ -19,6 +20,8 @@ const whole = (text: string) => {
   if (!/^\d+$/.test(text)) throw new InvalidArgumentError("要是正整數");
   return Number(text);
 };
+
+const amount = ({ files, bytes }: CacheSize) => `${files} 個檔案、${(bytes / 1_000_000).toFixed(1)} MB`;
 
 /** Run one command line and return the exit code. */
 export async function main(argv: string[], ctx: Context, io: Output): Promise<number> {
@@ -101,6 +104,21 @@ export async function main(argv: string[], ctx: Context, io: Output): Promise<nu
     district: land.args[1],
     ...land.opts(),
   }));
+
+  const cache = program
+    .command("cache")
+    .description("快取的位置與大小")
+    .action(async () => {
+      io.out(`${ctx.cache.dir}\n${amount(await ctx.cache.size())}`);
+    });
+  cache
+    .command("prune")
+    .description("刪除舊的快取，之後查詢會重新下載；查過的發票期別會留著")
+    .option("--days <天數>", "刪除幾天以前存的，0 是全部", whole, 30)
+    .action(async (options: { days: number }) => {
+      const before = new Date(ctx.now().getTime() - options.days * 86_400_000);
+      io.out(`已刪除 ${amount(await ctx.cache.prune(before))}，剩下 ${amount(await ctx.cache.size())}`);
+    });
 
   program
     .command("mcp")

@@ -99,6 +99,18 @@ Claude Code 可以用 `claude mcp add tw-life -- tw-life mcp`。
 | `TDX_CLIENT_ID`、`TDX_CLIENT_SECRET` | [TDX 運輸資料流通服務](https://tdx.transportdata.tw) 註冊後在會員中心取得 |
 | `TW_LIFE_CACHE_DIR` | 選填，改快取資料夾 |
 
+## 快取
+
+存在 `~/.cache/tw-life-api-toolbox`（Windows 是 `%LOCALAPPDATA%\tw-life-api-toolbox`）。實價登錄的檔案最占空間，一季約 17 MB，不會自動刪除。
+
+```bash
+tw-life cache                    # 位置與大小
+tw-life cache prune              # 刪掉 30 天以前存的
+tw-life cache prune --days 0     # 全部刪掉
+```
+
+刪掉的下次查詢會重新下載。查過的發票期別會留著，因為官方只提供最近六期。
+
 ## 回傳格式
 
 ```json
@@ -130,7 +142,7 @@ npm run lint && npm run typecheck && npm test
 npm run test:live     # 真的連到官方來源；沒有金鑰的會略過
 ```
 
-規格在 [SPEC.md](SPEC.md)，來源與授權的查證紀錄在 [DATA_SOURCES.md](DATA_SOURCES.md)。
+參與開發請看 [CONTRIBUTING.md](CONTRIBUTING.md)；查到的資料和官方不同，請[回報資料錯誤](https://github.com/jackychenlu/tw-life-api-toolbox/issues/new/choose)。規格在 [SPEC.md](SPEC.md)，來源與授權的查證紀錄在 [DATA_SOURCES.md](DATA_SOURCES.md)。
 
 ## 授權
 

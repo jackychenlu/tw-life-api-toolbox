@@ -133,6 +133,26 @@ describe("queries", () => {
     expect(got.data).toMatchObject({ batches: ["115年第2季", "115年第3季"], count: 1 });
     expect(got.data.deals[0]?.totalTwd).toBe(36_000_000);
   });
+  test("a file that unpacks to too much is refused before it is unpacked", async () => {
+    // hard to compress, so that the declared size below is not absurd for it
+    const text = Array.from({ length: 60_000 }, (_, i) => Math.sin(i).toString(36)).join("");
+    const packed = zip({ "a_lvr_land_a.csv": text });
+    // the size written in the zip's directory, 24 bytes into the entry
+    const entry = packed.lastIndexOf(Buffer.from([0x50, 0x4b, 1, 2]));
+    packed.writeUInt32LE(200_000_001, entry + 24);
+    await expect(realestateSearch(fake(() => packed).ctx, { county: "臺北市" })).rejects.toMatchObject({
+      code: "SOURCE_UNAVAILABLE",
+      message: expect.stringContaining("200 MB"),
+    });
+  });
+  test("a file larger than it says is not read past that size", async () => {
+    const packed = zip({ "a_lvr_land_a.csv": csv("sale").repeat(200) });
+    const entry = packed.lastIndexOf(Buffer.from([0x50, 0x4b, 1, 2]));
+    packed.writeUInt32LE(10, entry + 24);
+    await expect(realestateSearch(fake(() => packed).ctx, { county: "臺北市" })).rejects.toMatchObject({
+      code: "SOURCE_CHANGED",
+    });
+  });
   test("a district without deals names those that have some", async () => {
     await expect(
       realestateSearch(fake(taipei).ctx, { county: "臺北市", district: "板橋區" }),
