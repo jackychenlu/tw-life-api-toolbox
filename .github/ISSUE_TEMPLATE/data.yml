@@ -1,0 +1,59 @@
+name: 資料錯誤
+description: 查到的資料和官方網站不一樣
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        請先到官方網站確認一次。有些差異是正常的，見 README 的「使用前要知道」。
+  - type: dropdown
+    id: source
+    attributes:
+      label: 哪一種資料
+      options:
+        - 統一發票
+        - 油價
+        - 匯率
+        - 天氣
+        - 臺鐵時刻表
+        - 高鐵時刻表
+        - 實價登錄
+    validations:
+      required: true
+  - type: textarea
+    id: query
+    attributes:
+      label: 查詢的指令或參數
+      description: 可以的話加上 --no-cache 再查一次
+      placeholder: "tw-life realestate 臺北市 大安區 --from 2026-05 --no-cache"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 實際的結果
+      description: 包括最後一行的資料來源與資料時間
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 官方網站的內容
+      description: 寫出數字，並附上頁面網址
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: 查詢的時間
+      placeholder: "2026-12-23 14:00"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: tw-life --version
+    validations:
+      required: true
