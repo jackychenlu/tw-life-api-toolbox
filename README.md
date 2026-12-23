@@ -23,10 +23,10 @@
 
 ## 快速開始
 
-需要 Node.js 22.12 以上。還沒有上架 npm，直接從 GitHub 安裝：
+需要 Node.js 22.12 以上。還沒有上架 npm，從 GitHub Release 安裝：
 
 ```bash
-npm install -g git+https://github.com/jackychenlu/tw-life-api-toolbox.git
+npm install -g https://github.com/jackychenlu/tw-life-api-toolbox/releases/download/v0.3.0/tw-life-api-toolbox-0.3.0.tgz
 
 tw-life invoice latest
 tw-life fuel
