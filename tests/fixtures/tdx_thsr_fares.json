@@ -1,0 +1,36 @@
+[
+ {
+  "Fares": [
+   {
+    "TicketType": 1,
+    "FareClass": 1,
+    "CabinClass": 1,
+    "Price": 700
+   },
+   {
+    "TicketType": 1,
+    "FareClass": 1,
+    "CabinClass": 2,
+    "Price": 1250
+   },
+   {
+    "TicketType": 1,
+    "FareClass": 1,
+    "CabinClass": 3,
+    "Price": 675
+   },
+   {
+    "TicketType": 8,
+    "FareClass": 1,
+    "CabinClass": 1,
+    "Price": 665
+   },
+   {
+    "TicketType": 1,
+    "FareClass": 3,
+    "CabinClass": 1,
+    "Price": 350
+   }
+  ]
+ }
+]

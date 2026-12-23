@@ -1,0 +1,117 @@
+[
+ {
+  "TrainDate": "2026-12-23",
+  "DailyTrainInfo": {
+   "TrainNo": "123",
+   "EndingStationName": {
+    "Zh_tw": "潮州",
+    "En": "x"
+   },
+   "SuspendedFlag": 0,
+   "TrainTypeName": {
+    "Zh_tw": "自強(3000)",
+    "En": "x"
+   }
+  },
+  "OriginStopTime": {
+   "DepartureTime": "13:00",
+   "SuspendedFlag": 0
+  },
+  "DestinationStopTime": {
+   "ArrivalTime": "15:10",
+   "SuspendedFlag": 0
+  }
+ },
+ {
+  "TrainDate": "2026-12-23",
+  "DailyTrainInfo": {
+   "TrainNo": "111",
+   "EndingStationName": {
+    "Zh_tw": "高雄",
+    "En": "x"
+   },
+   "SuspendedFlag": 0,
+   "TrainTypeName": {
+    "Zh_tw": "自強(3000)",
+    "En": "x"
+   }
+  },
+  "OriginStopTime": {
+   "DepartureTime": "08:00:00",
+   "SuspendedFlag": 0
+  },
+  "DestinationStopTime": {
+   "ArrivalTime": "10:05:00",
+   "SuspendedFlag": 0
+  }
+ },
+ {
+  "TrainDate": "2026-12-23",
+  "DailyTrainInfo": {
+   "TrainNo": "999",
+   "EndingStationName": {
+    "Zh_tw": "臺中",
+    "En": "x"
+   },
+   "SuspendedFlag": 2,
+   "TrainTypeName": {
+    "Zh_tw": "區間快",
+    "En": "x"
+   }
+  },
+  "OriginStopTime": {
+   "DepartureTime": "23:30",
+   "SuspendedFlag": 0
+  },
+  "DestinationStopTime": {
+   "ArrivalTime": "01:40",
+   "SuspendedFlag": 0
+  }
+ },
+ {
+  "TrainDate": "2026-12-23",
+  "DailyTrainInfo": {
+   "TrainNo": "555",
+   "EndingStationName": {
+    "Zh_tw": "高雄",
+    "En": "x"
+   },
+   "SuspendedFlag": 1,
+   "TrainTypeName": {
+    "Zh_tw": "莒光",
+    "En": "x"
+   }
+  },
+  "OriginStopTime": {
+   "DepartureTime": "14:00",
+   "SuspendedFlag": 0
+  },
+  "DestinationStopTime": {
+   "ArrivalTime": "17:00",
+   "SuspendedFlag": 0
+  }
+ },
+ {
+  "TrainDate": "2026-12-23",
+  "DailyTrainInfo": {
+   "TrainNo": "556",
+   "EndingStationName": {
+    "Zh_tw": "高雄",
+    "En": "x"
+   },
+   "SuspendedFlag": 2,
+   "TrainTypeName": {
+    "Zh_tw": "莒光",
+    "En": "x"
+   }
+  },
+  "OriginStopTime": {
+   "DepartureTime": "14:30",
+   "SuspendedFlag": 0
+  },
+  "DestinationStopTime": {
+   "ArrivalTime": "17:30",
+   "SuspendedFlag": 1
+  }
+ }
+]

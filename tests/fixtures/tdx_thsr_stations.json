@@ -1,0 +1,26 @@
+[
+ {
+  "StationUID": "THSR-1000",
+  "StationID": "1000",
+  "StationName": {
+   "Zh_tw": "台北",
+   "En": "x"
+  }
+ },
+ {
+  "StationUID": "THSR-1040",
+  "StationID": "1040",
+  "StationName": {
+   "Zh_tw": "台中",
+   "En": "x"
+  }
+ },
+ {
+  "StationUID": "THSR-1070",
+  "StationID": "1070",
+  "StationName": {
+   "Zh_tw": "左營",
+   "En": "x"
+  }
+ }
+]

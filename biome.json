@@ -1,0 +1,5 @@
+{
+  "files": { "includes": ["src/**", "tests/**/*.ts", "scripts/**", "*.json"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 110 },
+  "linter": { "rules": { "preset": "recommended" } }
+}

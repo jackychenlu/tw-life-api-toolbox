@@ -1,0 +1,50 @@
+{
+  "name": "tw-life-api-toolbox",
+  "version": "0.3.0",
+  "description": "台灣生活資料查詢：發票、油價、匯率、天氣、台鐵高鐵、實價登錄。CLI 與 MCP 雙入口，只用官方開放資料。",
+  "license": "MIT",
+  "author": "jackychenlu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jackychenlu/tw-life-api-toolbox.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "tw-life": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:live": "npm run build && node scripts/live.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "commander": "^15.1.0",
+    "fflate": "^0.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

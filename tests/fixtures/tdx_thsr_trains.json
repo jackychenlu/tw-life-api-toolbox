@@ -1,0 +1,21 @@
+[
+ {
+  "TrainDate": "2026-12-23",
+  "DailyTrainInfo": {
+   "TrainNo": "603",
+   "EndingStationName": {
+    "Zh_tw": "左營",
+    "En": "x"
+   },
+   "SuspendedFlag": 0
+  },
+  "OriginStopTime": {
+   "DepartureTime": "12:21",
+   "SuspendedFlag": 0
+  },
+  "DestinationStopTime": {
+   "ArrivalTime": "13:21",
+   "SuspendedFlag": 0
+  }
+ }
+]

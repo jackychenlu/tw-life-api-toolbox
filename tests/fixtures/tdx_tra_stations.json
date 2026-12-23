@@ -1,0 +1,58 @@
+[
+ {
+  "StationUID": "TRA-1000",
+  "StationID": "1000",
+  "StationName": {
+   "Zh_tw": "臺北",
+   "En": "x"
+  }
+ },
+ {
+  "StationUID": "TRA-3300",
+  "StationID": "3300",
+  "StationName": {
+   "Zh_tw": "臺中",
+   "En": "x"
+  }
+ },
+ {
+  "StationUID": "TRA-1210",
+  "StationID": "1210",
+  "StationName": {
+   "Zh_tw": "新竹",
+   "En": "x"
+  }
+ },
+ {
+  "StationUID": "TRA-1193",
+  "StationID": "1193",
+  "StationName": {
+   "Zh_tw": "竹北",
+   "En": "x"
+  }
+ },
+ {
+  "StationUID": "TRA-4220",
+  "StationID": "4220",
+  "StationName": {
+   "Zh_tw": "臺南",
+   "En": "x"
+  }
+ },
+ {
+  "StationUID": "TRA-5050",
+  "StationID": "5050",
+  "StationName": {
+   "Zh_tw": "新左營",
+   "En": "x"
+  }
+ },
+ {
+  "StationUID": "TRA-4350",
+  "StationID": "4350",
+  "StationName": {
+   "Zh_tw": "左營(舊城)",
+   "En": "x"
+  }
+ }
+]

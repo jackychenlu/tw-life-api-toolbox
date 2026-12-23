@@ -1,0 +1,16 @@
+[
+ {
+  "OriginStationID": "1000",
+  "DestinationStationID": "3300",
+  "Fares": [
+   {
+    "TicketType": "成自",
+    "Price": 375.0
+   },
+   {
+    "TicketType": "成復",
+    "Price": 241.0
+   }
+  ]
+ }
+]
