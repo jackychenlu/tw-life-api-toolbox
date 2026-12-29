@@ -9,6 +9,8 @@
   <img src="https://img.shields.io/badge/%E6%8E%88%E6%AC%8A-MIT-30363d?style=for-the-badge" alt="授權: MIT">
 </p>
 
+<h3><a href="README.en.md">English</a> | 繁體中文</h3>
+
 查台灣的生活資料：<b>統一發票、油價、匯率、天氣、臺鐵高鐵、實價登錄</b>。<br>
 在終端機用，或接到 Claude 等支援 MCP 的 AI 助理。
 
@@ -17,10 +19,6 @@
 ![tw-life --help 列出所有查詢指令](docs/help.png)
 
 </div>
-
-> **English:** Everyday Taiwan data from official open-data sources: receipt lottery, fuel prices, TWD/USD rate,
-> weather, train timetables and real-estate deals. One set of queries, usable as a command line tool and as an MCP
-> server. Every answer states its source, licence and data time. Output is in Traditional Chinese.
 
 ## 功能特色 🎯
 
